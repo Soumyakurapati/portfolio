@@ -1,932 +1,1229 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
-.btn:hover {
-  box-shadow: 0 0 15px hotpink;
-}
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeIn 1s ease forwards;
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.float {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0); }
-}
-</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soumya Kurapati | Portfolio</title>
+  <meta name="description" content="Soumya Kurapati's portfolio in Data Engineering, Data Analytics and Software Engineering.">
+
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:Arial, sans-serif;
+    :root {
+      --bg: #080609;
+      --bg2: #100a12;
+      --card: #171019;
+      --pink: #ff4fa3;
+      --pink2: #ff80bd;
+      --rose: #ffb6d7;
+      --text: #fff5fa;
+      --muted: #c1b3be;
+      --border: rgba(255,79,163,.22);
+      --shadow: 0 0 30px rgba(255,79,163,.10);
     }
 
-    body{
-      background:#0d0d0d;
-      color:white;
-      overflow-x:hidden;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
     }
 
-    html{
-      scroll-behavior:smooth;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
-    /* Navbar */
-
-    nav{
-      width:100%;
-      padding:20px 8%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      position:fixed;
-      top:0;
-      background:rgba(0,0,0,0.7);
-      backdrop-filter:blur(10px);
-      z-index:1000;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    .logo{
-      font-size:28px;
-      font-weight:bold;
-      color:#ff4fd8;
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
-    nav ul{
-      display:flex;
-      gap:25px;
-      list-style:none;
+    /* NAVIGATION */
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 8%;
+      background: rgba(8,6,9,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
     }
 
-    nav ul li a{
-      color:white;
-      text-decoration:none;
-      transition:0.3s;
+    .logo {
+      color: var(--pink);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 1px;
     }
 
-    nav ul li a:hover{
-      color:#ff4fd8;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
     }
 
-    /* Hero */
-
-    .hero{
-      min-height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:50px;
-      padding:120px 8%;
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: .3s;
     }
 
-    .hero-text{
-      flex:1;
-      min-width:300px;
+    .nav-links a:hover {
+      color: var(--pink);
     }
 
-    .hero-text h1{
-      font-size:60px;
-      margin-bottom:10px;
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
     }
 
-    .hero-text span{
-      color:#ff4fd8;
+    /* BUTTONS */
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .3s;
+      cursor: pointer;
     }
 
-    .hero-text h2{
-      color:#c084fc;
-      margin-bottom:20px;
+    .btn-primary {
+      background: linear-gradient(110deg, #ff3195, #d92d83);
+      color: white;
+      box-shadow: 0 5px 20px rgba(255,79,163,.2);
     }
 
-    .hero-text p{
-      color:#d1d5db;
-      line-height:1.8;
-      margin-bottom:30px;
+    .btn-outline {
+      border: 1px solid var(--pink);
+      color: var(--pink2);
     }
 
-    .btn{
-      display:inline-block;
-      padding:12px 25px;
-      background:linear-gradient(45deg,#9333ea,#ff4fd8);
-      border-radius:30px;
-      color:white;
-      text-decoration:none;
-      margin-right:15px;
-      transition:0.3s;
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 22px rgba(255,79,163,.35);
     }
 
-    .btn:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 20px #ff4fd8;
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      padding: 140px 8% 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 55px;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(255,79,163,.13), transparent 30%),
+        radial-gradient(circle at 10% 85%, rgba(170,30,100,.10), transparent 30%);
     }
 
-    .hero-image img{
-      width:320px;
-      height:320px;
-      object-fit:cover;
-      border-radius:50%;
-      border:5px solid #ff4fd8;
-      box-shadow:0 0 30px #ff4fd8;
+    .hero-content {
+      max-width: 720px;
     }
 
-    /* Section */
-
-    section{
-      padding:100px 8%;
+    .intro-tag {
+      display: inline-block;
+      padding: 7px 17px;
+      color: var(--pink2);
+      border: 1px solid var(--border);
+      background: rgba(255,79,163,.07);
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 23px;
     }
 
-    .title{
-      text-align:center;
-      font-size:40px;
-      margin-bottom:50px;
-      color:#ff4fd8;
+    .hero h1 {
+      font-size: clamp(40px, 5.5vw, 68px);
+      line-height: 1.2;
+      margin-bottom: 18px;
     }
 
-    /* About */
-
-    .about p{
-      max-width:800px;
-      margin:auto;
-      text-align:center;
-      line-height:1.8;
-      color:#d1d5db;
+    .gradient-text {
+      background: linear-gradient(90deg, #ff4fa3, #ffb6d7);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
     }
 
-    /* Skills */
-
-    .skills-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-      gap:20px;
+    .hero h2 {
+      font-size: clamp(19px, 2.2vw, 25px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--pink2);
+      margin-bottom: 20px;
     }
 
-    .skill{
-      background:rgba(255,255,255,0.05);
-      padding:25px;
-      border-radius:15px;
-      text-align:center;
-      transition:0.3s;
-      border:1px solid rgba(255,255,255,0.1);
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 16px;
     }
 
-    .skill:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 20px #ff4fd8;
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    /* Projects */
-
-    .projects-container{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:30px;
+    .hero-image {
+      flex-shrink: 0;
+      position: relative;
     }
 
-    .project-card{
-      background:rgba(255,255,255,0.05);
-      border-radius:15px;
-      overflow:hidden;
-      transition:0.3s;
+    .hero-image img {
+      width: 310px;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--pink);
+      box-shadow: 0 0 45px rgba(255,79,163,.3);
+      animation: float 4s ease-in-out infinite;
     }
 
-    .project-card:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 20px #ff4fd8;
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
     }
 
-    .project-card img{
-      width:100%;
-      height:220px;
-      object-fit:cover;
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 95px 8%;
     }
 
-    .project-card h3{
-      padding:20px 20px 10px;
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
     }
 
-    .project-card p{
-      padding:0 20px 20px;
-      color:#d1d5db;
+    .section-heading h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
     }
 
-    .tags{
-      padding:0 20px 20px;
+    .section-heading span {
+      color: var(--pink);
     }
 
-    .tags span{
-      background:#9333ea;
-      padding:6px 12px;
-      border-radius:20px;
-      margin-right:10px;
-      font-size:13px;
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    /* Contact */
+    /* ABOUT */
 
-    .contact form{
-      max-width:600px;
-      margin:auto;
-      display:flex;
-      flex-direction:column;
-      gap:20px;
+    .about {
+      background: var(--bg2);
     }
 
-    .contact input,
-    .contact textarea{
-      padding:15px;
-      border:none;
-      border-radius:10px;
-      background:rgba(255,255,255,0.05);
-      color:white;
+    .about-content {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
     }
 
-    .contact button{
-      border:none;
-      cursor:pointer;
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
     }
 
-    footer{
-      text-align:center;
-      padding:20px;
-      background:#111;
-      color:#aaa;
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
     }
 
-    /* Responsive */
+    .highlight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px 17px;
+      transition: .3s;
+    }
 
-    @media(max-width:768px){
+    .highlight:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
 
-      nav ul{
-        display:none;
+    .highlight h3 {
+      color: var(--pink2);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .highlight p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      background: var(--bg);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      background: linear-gradient(145deg, #1b111b, #100b12);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pink);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card h3 {
+      color: var(--pink2);
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tags span {
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #ffd2e5;
+      background: rgba(255,79,163,.09);
+      border: 1px solid rgba(255,79,163,.18);
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      background: var(--bg2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 27px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: .35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--pink);
+      box-shadow: 0 12px 35px rgba(255,79,163,.13);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      background: #211522;
+    }
+
+    .project-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-info h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--rose);
+    }
+
+    .project-info p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .project-tags span {
+      font-size: 11px;
+      padding: 5px 9px;
+      color: var(--pink2);
+      background: rgba(255,79,163,.09);
+      border-radius: 5px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      font-size: 13px;
+      color: var(--pink2);
+      border: 1px solid var(--pink);
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: .3s;
+    }
+
+    .project-links a:hover {
+      background: var(--pink);
+      color: white;
+    }
+
+    /* EXPERIENCE */
+
+    .experience {
+      background: var(--bg);
+    }
+
+    .experience-list {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .experience-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pink);
+      border-radius: 12px;
+      padding: 24px;
+      transition: .3s;
+    }
+
+    .experience-card:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow);
+    }
+
+    .experience-card h3 {
+      color: var(--pink2);
+      margin-bottom: 5px;
+    }
+
+    .date {
+      color: var(--rose);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .experience-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* EDUCATION */
+
+    .education {
+      background: var(--bg2);
+    }
+
+    .education-list {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .education-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      transition: .3s;
+    }
+
+    .education-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-4px);
+    }
+
+    .education-card h3 {
+      color: var(--pink2);
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .education-card .score {
+      color: var(--rose);
+      margin-top: 8px;
+    }
+
+    /* CERTIFICATIONS */
+
+    .certifications {
+      background: var(--bg);
+    }
+
+    .cert-grid {
+      max-width: 950px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cert-card {
+      padding: 22px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--rose);
+      transition: .3s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--pink);
+      box-shadow: var(--shadow);
+    }
+
+    /* LANGUAGES */
+
+    .languages {
+      background: var(--bg2);
+    }
+
+    .language-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    .language-item {
+      padding: 13px 27px;
+      background: var(--card);
+      color: var(--pink2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .language-item:hover {
+      background: rgba(255,79,163,.12);
+      border-color: var(--pink);
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,79,163,.09), transparent 50%);
+    }
+
+    .contact-content {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .contact-content h3 {
+      font-size: 25px;
+      margin-bottom: 13px;
+      color: var(--rose);
+    }
+
+    .contact-content p {
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .contact-links a {
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 8px;
+      color: var(--pink2);
+      transition: .3s;
+    }
+
+    .contact-links a:hover {
+      background: rgba(255,79,163,.12);
+      border-color: var(--pink);
+      transform: translateY(-4px);
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #050405;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--pink);
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width: 1000px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
       }
 
-      .hero{
-        text-align:center;
+      .hero-content {
+        max-width: 800px;
       }
 
-      .hero-text h1{
-        font-size:45px;
+      .hero-buttons {
+        justify-content: center;
       }
 
-      .hero-image img{
-        width:250px;
-        height:250px;
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        padding: 15px 6%;
       }
 
-    }    
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 23px;
+        flex-direction: column;
+        background: #120b13;
+        border-bottom: 1px solid var(--border);
+        gap: 17px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .hero {
+        padding: 135px 6% 75px;
+      }
+
+      .hero-image img {
+        width: 235px;
+        height: 235px;
+      }
+
+      .section-heading h2 {
+        font-size: 30px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 430px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero h2 {
+        font-size: 17px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
-
 </head>
 
 <body>
 
-  <!-- Navbar -->
+  <!-- NAVIGATION -->
 
   <nav>
+    <a href="#home" class="logo">Soumya.</a>
 
-    <div class="logo">Soumya.</div>
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
 
-    <ul>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-
   </nav>
 
-  <!-- Hero -->
+  <!-- HERO -->
 
   <section class="hero" id="home">
 
-    <div class="hero-text">
+    <div class="hero-content">
 
-      <h1 class="fade-in">Hello, I'm <span>Soumya Kurapati</span></h1>
+      <div class="intro-tag">Welcome to my portfolio ✨</div>
 
-      <h2 class="fade-in">
-      Full Stack Developer | MERN Stack Developer | AI Enthusiast
-</h2>
+      <h1>
+        Hello, I'm <span class="gradient-text">Soumya Kurapati</span>
+      </h1>
 
-<p>
-Passionate Full Stack Developer with experience designing and developing responsive web applications, AI-powered projects, and modern user interfaces. Skilled in React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, Python, and REST APIs. Experienced in building scalable, user-friendly applications and eager to contribute innovative solutions while growing as a Software Engineer.
-</p>
+      <h2>Data Engineering | Data Analytics | Software Engineering</h2>
 
-      <a href="#projects" class="btn">View Projects</a>
+      <p>
+        Computer Science background with practical project experience in
+        web application development, RESTful APIs, database management,
+        and end-to-end ETL pipelines. Proficient in Python, Java,
+        JavaScript, SQL, PySpark, React.js, Node.js, and MongoDB, with
+        hands-on experience in building applications and data-driven
+        solutions. Interested in Data Engineering, Microsoft Azure,
+        Data Analytics, and Software Engineering, with a focus on
+        developing efficient and scalable solutions.
+      </p>
 
-      <a href="#contact" class="btn">Hire Me</a>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+          class="btn btn-outline">View Resume</a>
+      </div>
 
     </div>
 
     <div class="hero-image">
-    <img src="/assets/profile.jpg" alt="Profile Image">
-</div>
-  </section>
-
-  <!-- About -->
-
-  <section class="about" id="about">
-
-    <h2 class="title">About Me</h2>
-
-    <p>
-I am a Software Engineering student and Full Stack Developer passionate about
-building scalable web applications, AI-powered solutions, and modern digital
-experiences. I enjoy transforming ideas into interactive products using
-technologies like React.js, Next.js, JavaScript, Python, and AI/ML.
-
-I focus on writing clean, efficient code and developing user-friendly applications
-that solve real-world problems. My goal is to grow as a Software Engineer by
-continuously learning, building impactful projects, and contributing to innovative
-technology solutions.
-</p>
-    <br><br><br><br>
-
-
-
-
-     <h1>Welcome to My Portfolio</h1>
-     <br><br>
-
-<br><br>
-<h1>
-<a href="/resume.pdf" target="_blank" class="btn">
-  View Resume
-</a></h1>
-  </section>
-
-  <!-- Skills -->
-
-  <section id="skills">
-
-    <h2 class="title">Skills</h2>
-
-    <div class="skills-container">
-
-      <div class="skill">HTML</div>
-      <div class="skill">CSS</div>
-      <div class="skill">JavaScript</div>
-      <div class="skill">React.js</div> 
-      <div class="skill">Express.js</div>
-      <div class="skill">MERN Stack</div>
-      <div class="skill">Python</div>
-      <div class="skill">Node.js</div>
-      <div class="skill">MongoDB</div>
-      <div class="skill">Git/GitHub</div>
-      <div class="skill">Basic Database Knowledge</div>
-      <div class="skill">UI/UX Design</div>
-      <div class="skill">Communication Skills</div>
-      <div class="skill">Java</div>
-      <div class="skill">AI / Machine Learning</div>
-      <div class="skill">OpenAI API</div>
-      <div class="skill">REST API</div>
-
-      
-
+      <img src="assets/profile.jpg" alt="Soumya Kurapati">
     </div>
 
   </section>
 
-  <!-- Projects -->
-
-  <section id="projects">
-
-    <h2 class="title">Projects</h2>
-
-    <div class="projects-container">
-
-      
-      
- <!-- Project 8 -->
-
-<div class="project-card">
-
-  <img src="/assets/project8.jpg" alt="Fashion Store Website">
-
-  <h3>Luxury Fashion E-Commerce Website</h3>
-
-  <p>
-Developed a responsive luxury fashion e-commerce website featuring an elegant user interface, product catalog, category-based browsing, shopping cart interface, and modern responsive layouts. Built using HTML5, CSS3, and JavaScript with CSS Flexbox, Grid, animations, and interactive UI components to deliver a premium online shopping experience.
-</p>
-
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>DOM</span>
-    <span>UI/UX</span>
-    <span>E-Commerce</span>
-    <span>GitHub Pages</span>
-</div>
-  <br>
-
-  <a href=" https://soumyakurapati.github.io/veloura-fashion-store/" 
-     target="_blank" 
-     class="btn"
-     style="margin:20px;">
-     
-     Live Demo
-     
-  </a>
-
-</div>
-  
-  <!-- Project 9 -->
-
-<div class="project-card">
-
-  <img src="/assets/project9.jpg" alt="AI Outfit Recommendation Website">
-
-  <h3>AI Outfit Recommendation Website</h3>
-
-  <p>
-Developed an AI-inspired Outfit Recommendation web application that provides personalized fashion suggestions through an interactive and responsive user interface. Built using HTML5, CSS3, and JavaScript with modern UI/UX principles, responsive layouts, CSS animations, and dynamic recommendation logic to help users discover suitable outfits based on their preferences.
-</p>
-
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>AI Recommendation</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>DOM</span>
-    <span>UI/UX</span>
-    <span>GitHub Pages</span>
-</div>
-
-  <br>
-
-  <a href="  https://soumyakurapati.github.io/AI-Outfit-Recommender/" 
-     target="_blank" 
-     class="btn"
-     style="margin:20px;">
-     
-     Live Demo
-     
-  </a>
-
-</div>
-    <!-- Project 10 -->
-
-<div class="project-card">
-
-  <img src="/assets/project10.jpg" alt="AI Resume Builder">
-
-  <h3>AI Resume Builder</h3>
-
-  <p>
-Developed an AI-powered Resume Builder that enables users to create professional,
-ATS-friendly resumes with live preview, dynamic templates, real-time editing,
-and PDF export. Built using HTML5, CSS3, and JavaScript with responsive layouts,
-DOM manipulation, and modern UI/UX principles to deliver an intuitive resume
-creation experience.
-</p>
-
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>AI</span>
-    <span>DOM</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>PDF Export</span>
-    <span>GitHub Pages</span>
-</div>
-
-  <br>
-
-  <a href="  https://soumyakurapati.github.io/AI-Resume-Builder/" 
-     target="_blank" 
-     class="btn"
-     style="margin:20px;">
-     
-     Live Demo
-     
-  </a>
-
-</div>
-
-<!-- Project 11 -->
-
-<div class="project-card">
-
-  <img src="/assets/project11.jpg" alt="AI Chatbot">
-
-  <h3>AI Chatbot</h3>
-
-  <p>
-    <p>
-Developed an AI-powered chatbot web application featuring a modern conversational interface, real-time message rendering, responsive design, and intelligent AI-generated responses. Built using HTML5, CSS3, JavaScript, and OpenAI API with dynamic DOM manipulation and modern UI/UX principles to deliver an interactive chat experience.
-</p>
-  </p>
-
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>OpenAI API</span>
-    <span>NLP</span>
-    <span>DOM</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>GitHub Pages</span>
-</div>
-
-  <br>
-
-  <a href="  https://soumyakurapati.github.io/AI-Chatbot/" 
-     target="_blank" 
-     class="btn"
-     style="margin:20px;">
-     
-     Live Demo
-     
-  </a>
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="section-heading">
+      <h2>About <span>Me</span></h2>
+      <p>Get to know my background and interests</p>
+    </div>
+
+    <div class="about-content">
+
+      <p>
+        With a Computer Science background, I have developed practical
+        experience through projects involving software development,
+        database management, data integration, and analytics.
+      </p>
+
+      <p>
+        My primary interests are Data Engineering and Software Engineering,
+        particularly Microsoft Azure, Data Analytics, Python, SQL,
+        PySpark, and scalable application development.
+      </p>
+
+      <p>
+        I enjoy solving technical problems, exploring new technologies,
+        and turning ideas into practical solutions. I bring analytical
+        thinking, adaptability, communication, teamwork, and a continuous
+        learning mindset to my work.
+      </p>
+
+      <div class="about-highlights">
+
+        <div class="highlight">
+          <h3>Data Engineering</h3>
+          <p>ETL pipelines, Python, SQL, PySpark and data processing.</p>
+        </div>
+
+        <div class="highlight">
+          <h3>Software Engineering</h3>
+          <p>Application development, APIs, databases and programming.</p>
+        </div>
+
+        <div class="highlight">
+          <h3>Data Analytics</h3>
+          <p>Data transformation, reporting and Power BI dashboards.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills" id="skills">
+
+    <div class="section-heading">
+      <h2>Technical <span>Skills</span></h2>
+      <p>My technical knowledge and development toolkit</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Programming Languages</h3>
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Java</span>
+          <span>JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Frontend Development</h3>
+        <div class="skill-tags">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>React.js</span>
+          <span>Next.js</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Backend & APIs</h3>
+        <div class="skill-tags">
+          <span>Node.js</span>
+          <span>Express.js</span>
+          <span>RESTful APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <div class="skill-tags">
+          <span>MySQL</span>
+          <span>MongoDB</span>
+          <span>SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Cloud & Data Engineering</h3>
+        <div class="skill-tags">
+          <span>Microsoft Azure</span>
+          <span>PySpark</span>
+          <span>Data Engineering</span>
+          <span>Data Analysis</span>
+          <span>Power BI</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Version Control</h3>
+        <div class="skill-tags">
+          <span>Git</span>
+          <span>GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools & Platforms</h3>
+        <div class="skill-tags">
+          <span>Visual Studio Code</span>
+          <span>Postman</span>
+          <span>Docker</span>
+          <span>Figma</span>
+          <span>Microsoft Office</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="projects" id="projects">
+
+    <div class="section-heading">
+      <h2>Featured <span>Projects</span></h2>
+      <p>Projects showcasing my data and software development skills</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <img src="assets/project7.jpg"
+          alt="Healthcare Data Integration Platform">
+
+        <div class="project-info">
+          <h3>Healthcare Data Integration Platform</h3>
+
+          <p>
+            Developed an end-to-end data integration pipeline using
+            synthetic healthcare datasets. Implemented data cleaning,
+            validation, Bronze-Silver-Gold processing layers,
+            PySpark transformations, MySQL integration, SQL analytics,
+            and a Power BI dashboard.
+          </p>
+
+          <div class="project-tags">
+            <span>Python</span>
+            <span>PySpark</span>
+            <span>SQL</span>
+            <span>MySQL</span>
+            <span>Pandas</span>
+            <span>ETL</span>
+            <span>Power BI</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://github.com/Soumyakurapati/healthcare-data-integration-platform"
+              target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/project8.jpg"
+          alt="Velvet Brew Café Management Platform">
+
+        <div class="project-info">
+          <h3>Velvet Brew – Café Management Platform</h3>
+
+          <p>
+            Built a full-stack café management application featuring
+            online ordering, table reservations, secure admin authentication,
+            real-time order updates, and an admin dashboard for managing
+            menu items, reservations, and customer orders.
+          </p>
+
+          <div class="project-tags">
+            <span>React</span>
+            <span>Node.js</span>
+            <span>Express.js</span>
+            <span>MongoDB</span>
+            <span>JWT</span>
+            <span>Socket.io</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://velvet-brew-eq7riim2n-soumya-kurapati-s-projects.vercel.app"
+              target="_blank" rel="noopener noreferrer">Live Demo</a>
+
+            <a href="https://github.com/Soumyakurapati/Velvet-Brew"
+              target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/project9.jpg"
+          alt="CineBooking Movie Ticket Platform">
+
+        <div class="project-info">
+          <h3>CineBooking – Movie Ticket Booking Platform</h3>
+
+          <p>
+            Developed a movie ticket booking web application inspired
+            by BookMyShow, featuring movie browsing, interactive navigation,
+            booking-oriented user interfaces, and responsive layouts
+            with a modern visual experience.
+          </p>
+
+          <div class="project-tags">
+            <span>React.js</span>
+            <span>JavaScript</span>
+            <span>Tailwind CSS</span>
+            <span>Recharts</span>
+            <span>Responsive UI</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://cine-booking-pi.vercel.app/"
+              target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="assets/project14.jpg"
+          alt="AI Resume Analyzer">
+
+        <div class="project-info">
+          <h3>AI Resume Analyzer</h3>
+
+          <p>
+            Developed a resume analysis application featuring resume
+            upload, skill extraction, ATS-oriented feedback, resume
+            scoring, and improvement suggestions through an interactive
+            web interface.
+          </p>
+
+          <div class="project-tags">
+            <span>React</span>
+            <span>Node.js</span>
+            <span>Express.js</span>
+            <span>MongoDB</span>
+            <span>AI Integration</span>
+            <span>REST APIs</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://resume-analyzer-tool-teal.vercel.app/"
+              target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section class="experience" id="experience">
+
+    <div class="section-heading">
+      <h2>Internship <span>Experience</span></h2>
+      <p>Practical exposure to software development and technology</p>
+    </div>
+
+    <div class="experience-list">
+
+      <div class="experience-card">
+        <h3>ServiceNow Virtual Internship</h3>
+        <div class="date">2026</div>
+        <p>
+          Gained exposure to ServiceNow platform concepts, including
+          ServiceNow Administration, Flow Designer, Reports,
+          Automated Test Framework, and software development.
+        </p>
+      </div>
+
+      <div class="experience-card">
+        <h3>Web Development Intern – InAmigos Foundation</h3>
+        <div class="date">May – July 2026</div>
+        <p>
+          Worked on web development tasks involving React,
+          HTML, CSS, JavaScript, API integration, and debugging.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section class="education" id="education">
+
+    <div class="section-heading">
+      <h2>My <span>Education</span></h2>
+      <p>Academic background and qualifications</p>
+    </div>
+
+    <div class="education-list">
+
+      <div class="education-card">
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>Malla Reddy Engineering College for Women, Hyderabad</p>
+        <p>2023 – Present | Final-year student</p>
+        <p class="score">CGPA: 8.11/10</p>
+      </div>
+
+      <div class="education-card">
+        <h3>Intermediate (MPC)</h3>
+        <p>Sri Chaitanya Junior College</p>
+        <p>2023</p>
+        <p class="score">Score: 7.43</p>
+      </div>
+
+      <div class="education-card">
+        <h3>SSC</h3>
+        <p>SDA School</p>
+        <p>2021</p>
+        <p class="score">GPA: 10.0/10</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+
+  <section class="certifications" id="certifications">
+
+    <div class="section-heading">
+      <h2>Certifications & <span>Achievements</span></h2>
+      <p>Learning, credentials and technical development</p>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">Oracle</div>
+      <div class="cert-card">Cambridge</div>
+      <div class="cert-card">Mobile App Development</div>
+      <div class="cert-card">Cisco</div>
+      <div class="cert-card">CodeChef</div>
+      <div class="cert-card">Pearson MePro</div>
+      <div class="cert-card">Microsoft</div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+
+  <section class="languages" id="languages">
+
+    <div class="section-heading">
+      <h2>Languages <span>Known</span></h2>
+      <p>Languages I can communicate in</p>
+    </div>
+
+    <div class="language-list">
+      <div class="language-item">English</div>
+      <div class="language-item">Hindi</div>
+      <div class="language-item">Telugu</div>
+      <div class="language-item">Gujarati</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
 
-
-
-</div>
-
-<!-- Project 12 -->
-
-<div class="project-card">
-
-  <img src="/assets/project12.jpg" alt="AI UI UX Generator">
-
-  <h3>AI UI/UX Generator</h3>
-
-  <p>
-Developed an AI-powered UI/UX Generator that creates modern, responsive user interface concepts from user prompts. Built with React, Vite, Node.js, Express.js, and AI API integration to generate dynamic layouts, interactive components, and responsive dashboard designs, providing designers and developers with rapid UI prototyping capabilities.
-</p>
-  <div class="tags">
-    <span>React</span>
-    <span>Vite</span>
-    <span>Node.js</span>
-    <span>Express.js</span>
-    <span>OpenAI API</span>
-    <span>Axios</span>
-    <span>JavaScript</span>
-    <span>REST API</span>
-    <span>Responsive UI</span>
-    <span>Vercel</span>
-</div>
-
-  <br>
-
-  <a href=" https://ai-ui-generator-nbzvtxp9u-soumya-kurapati-s-projects.vercel.app/"
-     target="_blank" 
-     class="btn"
-     style="margin:20px;">
-     
-     Live Demo
-     
-  </a>
-
-</div>
-    
-
-  
-
-  <!-- Project 13 -->
-
-<div class="project-card">
-
-<img src="/assets/project13.jpg" alt="CodeCoach AI">
-
-<h3>CodeCoach AI</h3>
-
-<p>
-Developed an AI-powered coding assistant that helps developers solve coding problems, generate code, explain programming concepts, debug errors, and practice coding in an interactive online code editor. Built using Next.js, React, Node.js, Express.js, OpenAI API, and the Monaco Editor to deliver a responsive and developer-friendly coding experience.
-</p>
-
-<div class="tags">
-    <span>Next.js</span>
-    <span>React</span>
-    <span>Node.js</span>
-    <span>Express.js</span>
-    <span>OpenAI API</span>
-    <span>Monaco Editor</span>
-    <span>JavaScript</span>
-    <span>REST API</span>
-    <span>MongoDB Atlas</span>
-    <span>Mongoose</span>
-    <span>JWT</span>
-    <span>Vercel</span>
-</div>
-
-<br>
-
-<a href="https://codecoach-ai-chi.vercel.app/"
-target="_blank"
-class="btn"
-style="margin:20px;">
-
-Live Demo
-
-</a>
-
-</div>
-
-<!-- Project 14 -->
-
-<div class="project-card">
-
-<img src="/assets/project14.jpg" alt="AI Resume Analyzer Tool">
-
-
-<h3>AI Resume Analyzer Tool</h3>
-
-
-<p>
-Developed an AI-powered Resume Analyzer that enables users to upload resumes for ATS compatibility analysis, skill extraction, resume scoring, and personalized improvement suggestions. Built with React, Node.js, Express.js, MongoDB Atlas, and AI-powered NLP techniques to provide real-time, data-driven resume feedback through a modern responsive interface.
-</p>
-
-
-<div class="tags">
-    <span>React</span>
-    <span>Vite</span>
-    <span>Node.js</span>
-    <span>Express.js</span>
-    <span>OpenAI API</span>
-    <span>NLP</span>
-    <span>MongoDB Atlas</span>
-    <span>Mongoose</span>
-    <span>Axios</span>
-    <span>JavaScript</span>
-    <span>REST API</span>
-    <span>Vercel</span>
-</div>
-
-<br>
-
-<a href="https://resume-analyzer-tool-teal.vercel.app/"
-target="_blank"
-class="btn"
-style="margin:20px;">
-
-Live Demo
-
-</a>
-
-
-</div>
-
-<!-- Project 15 -->
-
-<div class="project-card">
-
-  <img src="/assets/project15.jpg" alt="Travel & Event Booking Platform">
-
-  <h3>Travel & Event Booking Platform</h3>
-
-  <p>
-Developed a modern responsive Travel & Event Booking Platform featuring destination
-showcases, tour packages, event booking, interactive navigation, booking forms,
-and a user-friendly interface. Built using HTML5, CSS3, and JavaScript with
-responsive layouts, CSS animations, and modern UI/UX principles to provide a
-seamless experience across desktop and mobile devices.
-</p>
-
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>DOM</span>
-    <span>Vercel</span>
-</div>
-  <br>
-
-  <a href="https://com-4014-website-project.vercel.app/contact.html"
-     target="_blank"
-     class="btn"
-     style="margin:20px;">
-
-     Live Demo
-
-  </a>
-
-</div>
-
-<!-- Project 16 -->
-
-<div class="project-card">
-
-  <img src="/assets/project16.jpg" alt="Elementum Corporate Website">
-
-  <h3>Elementum Corporate Website</h3>
-
-  <p>
-Developed a modern responsive corporate website featuring an interactive user interface,
-service showcase, company information, smooth navigation, and contact sections.
-Designed with HTML5, CSS3, and JavaScript using responsive layouts, CSS animations,
-and modern UI principles to deliver a professional business web experience.
-</p>
-  <div class="tags">
-    <span>HTML5</span>
-    <span>CSS3</span>
-    <span>JavaScript</span>
-    <span>Responsive Design</span>
-    <span>Flexbox</span>
-    <span>CSS Grid</span>
-    <span>DOM</span>
-    <span>Vercel</span>
-</div>
-
-  <br>
-
-  <a href="https://elementum-orpin-nu.vercel.app/"
-     target="_blank"
-     class="btn"
-     style="margin:20px;">
-
-     Live Demo
-
-  </a>
-  <!-- Add this if you have uploaded the project to GitHub -->
-
-  <a href="https://github.com/Soumyakurapati/COM4014-Website-Project"
-     target="_blank"
-     class="btn"
-     style="margin:20px;">
-
-     GitHub
-
-  </a>
-
-</div>
-
-<!-- Project 17 -->
-
-<div class="project-card">
-
-  <img src="/assets/project17.jpg" alt="Velvet Brew Luxury Cafe">
-
-  <h3>Velvet Brew – Luxury Café Management System</h3>
-
-  <p>
-    Built a full-stack MERN luxury café management application with online food ordering,
-    table reservations, secure admin authentication, real-time order status updates,
-    responsive customer interface, and a powerful admin dashboard for managing menu
-    items, reservations, and customer orders. Integrated MongoDB Atlas for cloud
-    database hosting and Socket.io for live order tracking.
-  </p>
-
-  <div class="tags">
-    <span>React</span>
-    <span>Vite</span>
-    <span>React Router</span>
-    <span>Axios</span>
-    <span>Socket.io</span>
-    <span>Node.js</span>
-    <span>Express.js</span>
-    <span>MongoDB Atlas</span>
-    <span>Mongoose</span>
-    <span>JWT</span>
-    <span>bcryptjs</span>
-    <span>CSS3</span>
-  </div>
-
-  <br>
-
-  <a href="https://velvet-brew-eq7riim2n-soumya-kurapati-s-projects.vercel.app"
-     target="_blank"
-     class="btn"
-     style="margin:20px;">
-
-     Live Demo
-
-  </a>
-
-  <!-- Add this if you have uploaded the project to GitHub -->
-
-  <a href="https://github.com/Soumyakurapati/Velvet-Brew"
-     target="_blank"
-     class="btn"
-     style="margin:20px;">
-
-     GitHub
-
-  </a>
-
-</div>
-  <!-- Contact -->
-   </section>
   <section class="contact" id="contact">
-    <h2 class="title">Contact Me</h2>
-    <div class="contact-message">
-  <h2>Let's Work Together✨</h2>
 
-<h3>
-  Open to Full Stack, Frontend, Backend, Software Engineering, AI/ML, and Freelance Opportunities.
-</h3>
+    <div class="section-heading">
+      <h2>Get In <span>Touch</span></h2>
+      <p>Let's connect and explore opportunities</p>
+    </div>
 
-<p>
-  I enjoy turning ideas into high-quality web applications and AI-powered solutions. I'm currently looking for internships, full-time opportunities, freelance projects, and collaborations where I can apply my skills, solve real-world problems, and continue growing as a Software Engineer.
-</p>
-</div>
+    <div class="contact-content">
 
+      <h3>Let's Work Together ✨</h3>
 
-<br><br>
+      <p>
+        Interested in Data Engineering, Software Engineering,
+        Data Analytics, and technology-driven projects.
+        Open to suitable fresher opportunities, collaborations,
+        and professional connections.
+      </p>
 
-  <!-- ✅ ADD THIS BELOW FORM -->
-  <div class="contact-links">
-<h2>
-  <a href="https://www.instagram.com/sheluvherweb/" 
-  target="_blank" 
-     class="btn"
-     style="margin:20px;">
-    📸 Instagram
-  </a>
+      <div class="contact-links">
 
-  <a href="mailto:kurapatisoumya441@gmail.com" 
-  target="_blank" 
-     class="btn"
-     style="margin:20px;">
-    📧 Gmail
-  </a>
+        <a href="mailto:kurapatisoumya441@gmail.com">Email Me</a>
 
-  <a href="tel:+91XXXXXXXXXX"
-   class="btn"
-   style="margin:20px;">
+        <a href="tel:+917995728581">+91 7995728581</a>
 
-   📞 +91 7995728581
+        <a href="https://github.com/Soumyakurapati"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
 
-</a>
-</h2>
-</div>
-</section>
-  
-    <script>
+        <a href="https://wellfound.com/u/soumya-kurapati"
+          target="_blank" rel="noopener noreferrer">Wellfound</a>
 
-emailjs.init("wRpEzKdGivJTqOlOz");
+        <a href="https://www.instagram.com/sheluvherweb/"
+          target="_blank" rel="noopener noreferrer">Instagram</a>
 
-document
-.getElementById("contact-form")
-.addEventListener("submit", function(event){
+        <a href="resume.pdf"
+          target="_blank" rel="noopener noreferrer">Resume</a>
 
-  event.preventDefault();
+      </div>
+    </div>
+  </section>
 
-  emailjs.sendForm(
-    "kurapatisoumya441@gmail.",
-    "template_p62yywc",
-    this
-  )
-
-  .then(function(){
-
-    alert("Message Sent Successfully ✨");
-
-  })
-
-  .catch(function(error){
-
-    alert("Failed to send message");
-
-    console.log(error);
-
-  });
-
-});
-
-</script>
-
-  <!-- Footer -->
+  <!-- FOOTER -->
 
   <footer>
-
-    <p>© 2026 Soumya Kurapati | All Rights Reserved</p>
-
+    <p>© 2026 Soumya Kurapati. All Rights Reserved.</p>
+    <p>Designed with <span>♥</span> and passion for technology.</p>
   </footer>
 
+  <!-- MOBILE MENU SCRIPT -->
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function() {
+      navLinks.classList.toggle("active");
+
+      const isOpen = navLinks.classList.contains("active");
+
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
+
 </body>
-</html>                
+</html>
